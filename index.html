@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Björk Did It Again - Authentic Björk Attitude</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">BJÖRK DID IT AGAIN</div>
+            <button class="cta-button">Download Now</button>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <img src="https://media.tenor.com/kU9PxLEH5UwAAAAM/shh-quiet.gif" alt="Björk's legendary moment" class="hero-gif">
+            <h1>Experience Authentic Björk Energy</h1>
+            <p class="tagline">The only app that channels Björk's legendary directness when you need it most</p>
+            <button class="cta-button large">Get Started</button>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <div class="feature">
+                <div class="feature-icon">🎤</div>
+                <h3>Authentic Voice</h3>
+                <p>Björk's most memorable phrases delivered with the exact energy that made those iconic moments unforgettable. No apologies, just raw authenticity.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">⚡</div>
+                <h3>Instant Activation</h3>
+                <p>One tap and you're instantly channeling that legendary Bangkok airport energy. Perfect for when you need boundaries or just want to feel Björk's iconic power.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🎭</div>
+                <h3>Context Aware</h3>
+                <p>Smart situational responses inspired by Björk's most memorable moments. Whether it's paparazzi or just Monday morning, channel her legendary energy when you need it.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing">
+        <div class="container">
+            <h2>Choose Your Experience</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Casual Fan</h3>
+                    <div class="price">$4.99<span>/month</span></div>
+                    <ul>
+                        <li>10 activations per day</li>
+                        <li>5 classic phrases</li>
+                        <li>Standard delivery</li>
+                        <li>Email support</li>
+                    </ul>
+                    <button class="cta-button">Start Free Trial</button>
+                </div>
+                <div class="pricing-card featured">
+                    <div class="badge">Most Popular</div>
+                    <h3>True Devotee</h3>
+                    <div class="price">$9.99<span>/month</span></div>
+                    <ul>
+                        <li>Unlimited activations</li>
+                        <li>15 classic phrases</li>
+                        <li>Premium intensity</li>
+                        <li>Priority support</li>
+                        <li>Exclusive moments archive</li>
+                    </ul>
+                    <button class="cta-button">Start Free Trial</button>
+                </div>
+                <div class="pricing-card">
+                    <h3>Superfan</h3>
+                    <div class="price">$19.99<span>/month</span></div>
+                    <ul>
+                        <li>Everything in True Devotee</li>
+                        <li>30+ rare phrases</li>
+                        <li>Custom context settings</li>
+                        <li>24/7 support</li>
+                        <li>Early access to new content</li>
+                        <li>Downloadable audio</li>
+                    </ul>
+                    <button class="cta-button">Start Free Trial</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Björk Did It Again</h4>
+                    <p>Celebrating Björk's legendary directness since those unforgettable moments.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Disclaimer</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <ul>
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Björk Did It Again. This is a parody celebrating Björk. All respect to the queen.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let faces = [];
+        let mouseX = window.innerWidth / 2;
+        let mouseY = window.innerHeight / 2;
+        let isAnimating = false;
+
+        // Criar rostos assim que a página carrega
+        window.addEventListener('load', function() {
+            createFollowingFaces();
+        });
+
+        window.addEventListener('mousemove', function(e) {
+            mouseX = e.pageX;
+            mouseY = e.pageY;
+        });
+
+        function createFollowingFaces() {
+            const numberOfFaces = 6;
+
+            for (let i = 0; i < numberOfFaces; i++) {
+                const face = document.createElement('img');
+                face.src = 'https://media-s3-us-east-1.ceros.com/editorial-content/images/2017/10/17/95fa108d694ef9d8f4a0257e25dcf5ff/596327.png';
+                face.className = 'bjork-face';
+
+                // Inicializar posição no centro
+                face.style.left = (window.innerWidth / 2 - 60) + 'px';
+                face.style.top = (window.innerHeight / 2 - 60) + 'px';
+
+                face.dataset.offsetX = window.innerWidth / 2 - 60;
+                face.dataset.offsetY = window.innerHeight / 2 - 60;
+                face.dataset.index = i;
+
+                document.body.appendChild(face);
+                faces.push(face);
+
+                setTimeout(() => {
+                    face.classList.add('show');
+                }, i * 100);
+            }
+
+            if (!isAnimating) {
+                isAnimating = true;
+                animateFaces();
+            }
+        }
+
+        function animateFaces() {
+            faces.forEach((face, index) => {
+                const targetX = mouseX - 60;
+                const targetY = mouseY - 60;
+
+                const currentX = parseFloat(face.dataset.offsetX);
+                const currentY = parseFloat(face.dataset.offsetY);
+
+                // Cada rosto tem uma velocidade diferente para criar efeito de trilha
+                const easing = 0.1 - (index * 0.015);
+                const newX = currentX + (targetX - currentX) * easing;
+                const newY = currentY + (targetY - currentY) * easing;
+
+                face.dataset.offsetX = newX;
+                face.dataset.offsetY = newY;
+
+                face.style.left = newX + 'px';
+                face.style.top = newY + 'px';
+            });
+
+            requestAnimationFrame(animateFaces);
+        }
+
+        // Björk passando pela seção de preços
+        let pricingTriggered = false;
+        const pricingSection = document.querySelector('.pricing');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !pricingTriggered) {
+                    pricingTriggered = true;
+                    triggerBjorkWalk();
+
+                    setTimeout(() => {
+                        pricingTriggered = false;
+                    }, 8000);
+                }
+            });
+        }, { threshold: 0.3 });
+
+        observer.observe(pricingSection);
+
+        function triggerBjorkWalk() {
+            const walkingBjork = document.createElement('img');
+            walkingBjork.src = 'https://www.celebrity-cutouts.de/wp-content/uploads/2019/02/bjork-young-celebrity-mask.png';
+            walkingBjork.className = 'bjork-walking';
+
+            document.body.appendChild(walkingBjork);
+
+            setTimeout(() => {
+                walkingBjork.classList.add('active');
+            }, 100);
+
+            setTimeout(() => {
+                walkingBjork.remove();
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
